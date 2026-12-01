@@ -1,0 +1,95 @@
+name: Actualizar payloads PS5
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */2 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Generar catalogo PLDMGR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+          import urllib.request
+          from pathlib import Path
+
+          repo = "ZiZc3/VI-Patch"
+
+          request = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}/releases/latest",
+              headers={
+                  "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                  "Accept": "application/vnd.github+json",
+                  "User-Agent": "PS5-Payload-Catalog"
+              }
+          )
+
+          with urllib.request.urlopen(request, timeout=30) as response:
+              release = json.load(response)
+
+          asset = next(
+              (a for a in release["assets"]
+               if a["name"].lower() == "vi-patch.elf"),
+              None
+          )
+
+          if asset is None:
+              raise RuntimeError("No se encuentra vi-patch.elf")
+
+          payload = {
+              "id": "vi-patch",
+              "name": "VI-Patch",
+              "filename": asset["name"],
+              "url": asset["browser_download_url"],
+              "description": "Mods y parches para GTA VI en PS5",
+              "version": release["tag_name"],
+              "last_update": release["published_at"][:10],
+              "category": "Game Patches",
+              "author": "ZiZc3",
+              "source": f"https://github.com/{repo}",
+              "details_url": f"https://raw.githubusercontent.com/{repo}/main/README.md"
+          }
+
+          digest = asset.get("digest") or ""
+
+          if digest.startswith("sha256:") and len(digest) == 71:
+              payload["checksum"] = digest[7:]
+
+          catalog = {
+              "name": "Mis payloads PS5",
+              "payloads": [payload]
+          }
+
+          Path("payloads.json").write_text(
+              json.dumps(catalog, indent=2, ensure_ascii=False) + "\n",
+              encoding="utf-8"
+          )
+
+          print("Version encontrada:", release["tag_name"])
+          PY
+
+      - name: Publicar cambios
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add payloads.json
+
+          if git diff --cached --quiet; then
+            echo "No hay actualizaciones"
+          else
+            git commit -m "Actualizar catalogo de payloads"
+            git push
+          fi
