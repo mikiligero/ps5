@@ -1,0 +1,19 @@
+{
+  "name": "Mis payloads PS5",
+  "payloads": [
+    {
+      "id": "vi-patch",
+      "name": "VI-Patch",
+      "filename": "vi-patch.elf",
+      "url": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.8/vi-patch.elf",
+      "description": "Mods y parches para GTA VI en PS5",
+      "version": "v1.8",
+      "last_update": "2026-12-01",
+      "category": "Game Patches",
+      "author": "ZiZc3",
+      "source": "https://github.com/ZiZc3/VI-Patch",
+      "details_url": "https://raw.githubusercontent.com/ZiZc3/VI-Patch/main/README.md",
+      "checksum": "d29cb6e283ec9a23baefe02696c6885bccea960e841141611678450d0ed64d06"
+    }
+  ]
+}
