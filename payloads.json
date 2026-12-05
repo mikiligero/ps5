@@ -5,15 +5,15 @@
       "id": "vi-patch",
       "name": "VI-Patch",
       "filename": "vi-patch.elf",
-      "url": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.9.2/vi-patch.elf",
+      "url": "https://github.com/ZiZc3/VI-Patch/releases/download/v1.9.4/vi-patch.elf",
       "description": "Mods y parches para GTA VI en PS5",
-      "version": "v1.9.2",
-      "last_update": "2026-12-03",
+      "version": "v1.9.4",
+      "last_update": "2026-12-04",
       "category": "Game Patches",
       "author": "ZiZc3",
       "source": "https://github.com/ZiZc3/VI-Patch",
       "details_url": "https://raw.githubusercontent.com/ZiZc3/VI-Patch/main/README.md",
-      "checksum": "5b03645fd5d0e152eca5b7cb4bb81b2ab3fa55af9f99ce4ed5082aeacc97ad05"
+      "checksum": "83bad0e843b0e7c51c29f0db70717458ac89df8f65ba44a0af748b40432d84b3"
     }
   ]
 }
